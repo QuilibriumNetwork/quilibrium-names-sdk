@@ -1,0 +1,63 @@
+[package]
+name = "quilibrium-names-sdk"
+version = "2.1.0"
+edition = "2021"
+authors = ["Quilibrium Inc."]
+description = "Rust SDK for Quilibrium Name Service - resolve and manage domain names on Quilibrium"
+license = "MIT"
+repository = "https://github.com/quilibriumnetwork/quilibrium-rs-sdk-names"
+keywords = ["quilibrium", "names", "dns", "hypergraph"]
+categories = ["cryptography", "api-bindings"]
+readme = "README.md"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1.41", features = ["full"], optional = true }
+reqwest = { version = "0.12", features = ["json"], optional = true }
+
+# Blocking HTTP client
+ureq = { version = "2.10", features = ["json"], optional = true }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+borsh = { version = "1.5", features = ["derive"] }
+
+# Error handling
+thiserror = "2.0"
+anyhow = "1.0"
+
+# Cryptography
+sha3 = "0.10"
+sha2 = "0.10" # For SHA512 in field derivation
+hex = "0.4"
+bs58 = "0.5"
+poseidon-rs = "0.0.10"
+ff_ce = "0.11" # For PrimeField trait used by poseidon-rs
+
+# Verkle trie library
+quilibrium-verkle = "2.1.0"
+
+# Utilities
+base64 = "0.22"
+num-bigint = "0.4"
+
+[dev-dependencies]
+tokio-test = "0.4"
+
+[features]
+default = ["non-blocking"]
+non-blocking = ["tokio", "reqwest"]
+blocking = ["ureq"]
+
+[lib]
+name = "quilibrium_names_sdk"
+path = "src/lib.rs"
+
+[[example]]
+name = "async_resolve"
+required-features = ["non-blocking"]
+
+[[example]]
+name = "blocking_resolve"
+required-features = ["blocking"]
